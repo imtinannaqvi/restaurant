@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-300">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+
+  <title>Zest Kitchen - Contact</title>
+</head>
+<body class="bg-gray-50 text-gray-800 transition-colors duration-300">
+
+ 
+  <header id="headerDiv" class="bg-gray-300 dark:bg-gray-500 mx-3 mt-3 rounded-lg p-5 flex justify-between items-center shadow-lg">
+    <h1 class="text-2xl italic font-bold text-gray-900 dark:text-white">Zest Kitchen</h1>
+
+ 
+    <nav class="hidden md:flex font-bold italic text-xl space-x-6">
+      <a href="index.html" class="hover:text-yellow-400 text-gray-900 dark:text-white">Home</a>
+      <a href="contact.html" class="hover:text-yellow-400 text-gray-900 dark:text-white">Contact</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+     
+      <button id="themeToggle" class="p-2 rounded hover:bg-gray-600 transition" aria-label="Toggle theme">
+        <svg id="themeIcon" data-mode="light" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"></svg>
+      </button>
+
+      
+      <button class="px-4 py-2 bg-yellow-500 text-black font-semibold rounded-lg shadow hover:bg-yellow-600 transition"><a href="contact.html">Get Started</a></button>
+
+     
+      <button id="menu-btn" class="md:hidden ml-2 focus:outline-none" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+ 
+  <div id="mobile-menu" class="hidden p-5 mx-3 mt-3 rounded-lg space-y-3 md:hidden">
+    <a href="index.html" class="block hover:text-yellow-400 bg-gray-500 p-3 rounded-lg text-white dark:bg-gray-600">Home</a>
+    <a href="contact.html" class="block hover:text-yellow-400 bg-gray-500 p-3 rounded-lg text-white dark:bg-gray-600">Contact</a>
+  </div>
+
+  
+  <main class="flex justify-center items-center py-10 px-5">
+    <div id="contactBox"
+         class="opacity-0 translate-y-10 transition-all duration-700 ease-out w-full max-w-lg bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+      <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white text-center">Contact Us</h2>
+
+      <form id="contactForm" class="space-y-5">
+        <div>
+          <label class="block text-gray-700 dark:text-gray-300 mb-2" for="name">Name</label>
+          <input id="name" type="text" required
+                 class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 dark:bg-gray-700 dark:text-white" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 dark:text-gray-300 mb-2" for="email">Email</label>
+          <input id="email" type="email" required
+                 class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 dark:bg-gray-700 dark:text-white" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 dark:text-gray-300 mb-2" for="message">Message</label>
+          <textarea id="message" rows="4" required
+                    class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 dark:bg-gray-700 dark:text-white"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 bg-yellow-500 text-black font-semibold rounded-lg shadow hover:bg-yellow-600 transition">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </main>
+
+ 
+  <footer id="footerDiv" class="bg-gray-300 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-lg mx-3 mb-2 p-4 text-center transition-colors duration-300">
+    <p>&copy; 2025 Zest Kitchen. All Rights Reserved.</p>
+    <p class="mt-2">
+      Follow us:
+      <a href="#" class="hover:text-blue-600 ml-2 text-gray-900 dark:text-white">Facebook</a> |
+      <a href="#" class="hover:text-pink-600 ml-2 text-gray-900 dark:text-white">Instagram</a> |
+      <a href="#" class="hover:text-blue-400 ml-2 text-gray-900 dark:text-white">Twitter</a>
+    </p>
+  </footer>
+
+ 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const contactForm = document.getElementById('contactForm');
+      const contactBox = document.getElementById('contactBox');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+     
+      menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    
+      contactForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (name && email && message) {
+          alert("Thank you " + name + "! Your message has been sent.");
+          contactForm.reset();
+        } else {
+          alert("Please fill out all fields.");
+        }
+      });
+
+      if (contactBox) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) contactBox.classList.remove('opacity-0', 'translate-y-10');
+          });
+        }, { threshold: 0.2 });
+        observer.observe(contactBox);
+      }
+
+     
+      function setIcon(isDark) {
+        if (!themeIcon) return;
+        themeIcon.setAttribute('data-mode', isDark ? 'dark' : 'light');
+        themeIcon.innerHTML = isDark
+          ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m12.02 6.02l-.7-.7M6.7 6.7l-.7-.7m12.02 0l-.7.7M6.7 17.3l-.7.7M12 5a7 7 0 100 14 7 7 0 000-14z"/>'
+          : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>';
+      }
+
+   
+      setIcon(document.documentElement.classList.contains('dark'));
+
+      
+      themeToggle?.addEventListener('click', () => {
+        const isNowDark = document.documentElement.classList.toggle('dark');
+        setIcon(isNowDark);
+      });
+    });
+  </script>
+</body>
+</html>
